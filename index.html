@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_PUNK // 个人主页</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        /* ========== CSS 变量 ========== */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --accent-cyan: #00f0ff;
+            --accent-pink: #ff006e;
+            --accent-yellow: #ffd000;
+            --text-primary: #e0e0e0;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .font-cyber {
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* ========== 扫描线效果 ========== */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+        }
+
+        /* ========== 霓虹发光文字 ========== */
+        .neon-text-cyan {
+            color: var(--accent-cyan);
+            text-shadow: 
+                0 0 5px var(--accent-cyan),
+                0 0 10px var(--accent-cyan),
+                0 0 20px var(--accent-cyan),
+                0 0 40px var(--accent-cyan);
+        }
+
+        .neon-text-pink {
+            color: var(--accent-pink);
+            text-shadow: 
+                0 0 5px var(--accent-pink),
+                0 0 10px var(--accent-pink),
+                0 0 20px var(--accent-pink);
+        }
+
+        .neon-border {
+            box-shadow: 
+                0 0 5px var(--accent-cyan),
+                0 0 10px var(--accent-cyan),
+                inset 0 0 5px rgba(0, 240, 255, 0.1);
+        }
+
+        /* ========== 故障动画 ========== */
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .glitch-hover:hover {
+            animation: glitch 0.3s ease infinite;
+        }
+
+        /* ========== 渐入动画 ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* ========== 卡片悬停效果 ========== */
+        .cyber-card {
+            background: linear-gradient(135deg, rgba(18, 18, 26, 0.9), rgba(10, 10, 15, 0.95));
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+
+        .cyber-card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* ========== 按钮样式 ========== */
+        .cyber-btn {
+            position: relative;
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 12px 32px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+        .cyber-btn:hover {
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        /* ========== 技能条动画 ========== */
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+            border-radius: 4px;
+            transition: width 1.5s ease;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* ========== 导航栏 ========== */
+        .nav-link {
+            position: relative;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ========== 头像边框动画 ========== */
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .avatar-border {
+            position: absolute;
+            inset: -4px;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-pink), var(--accent-yellow), var(--accent-cyan)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: rotateBorder 3s linear infinite;
+        }
+
+        @keyframes rotateBorder {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== 项目卡片标签 ========== */
+        .tag {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== 滚动条样式 ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-cyan);
+            border-radius: 4px;
+        }
+
+        /* ========== 背景网格 ========== */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* ========== 减少动效支持 ========== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="grid-bg min-h-screen">
+    <!-- 扫描线覆盖层 -->
+    <div class="scanlines"></div>
+
+    <!-- ========== 导航栏 ========== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-[#00f0ff]/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-cyber text-xl font-bold neon-text-cyan glitch-hover">
+                CYBER.DEV
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link font-medium tracking-wide">关于</a>
+                <a href="#skills" class="nav-link font-medium tracking-wide">技能</a>
+                <a href="#projects" class="nav-link font-medium tracking-wide">项目</a>
+                <a href="#contact" class="nav-link font-medium tracking-wide">联系</a>
+            </div>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-[#00f0ff]">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#12121a] border-t border-[#00f0ff]/20">
+            <div class="flex flex-col p-6 gap-4">
+                <a href="#about" class="nav-link font-medium">关于</a>
+                <a href="#skills" class="nav-link font-medium">技能</a>
+                <a href="#projects" class="nav-link font-medium">项目</a>
+                <a href="#contact" class="nav-link font-medium">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== Hero 区域 ========== -->
+    <section class="min-h-screen flex items-center justify-center relative pt-20">
+        <!-- 装饰性背景元素 -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00f0ff]/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#ff006e]/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <!-- 左侧：文字内容 -->
+            <div class="space-y-8 opacity-0 animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 border border-[#00f0ff]/30 rounded-full">
+                    <span class="w-2 h-2 bg-[#00f0ff] rounded-full animate-pulse"></span>
+                    <span class="text-sm text-[#00f0ff] font-medium tracking-wider">STATUS: ONLINE</span>
+                </div>
+
+                <h1 class="font-cyber text-4xl md:text-6xl lg:text-7xl font-black leading-tight">
+                    <span class="block text-white">你好，我是</span>
+                    <span class="neon-text-cyan">夜城行者</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-400 leading-relaxed max-w-lg">
+                    一名热爱技术的<span class="text-[#00f0ff]">全栈开发者</span>，
+                    专注于构建沉浸式的数字体验。
+                    在代码与创意的交汇处，创造未来。
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="cyber-btn">
+                        建立连接
+                    </a>
+                    <a href="#projects" class="cyber-btn" style="border-color: #ff006e; color: #ff006e;">
+                        查看作品
+                    </a>
+                </div>
+
+                <!-- 社交链接 -->
+                <div class="flex gap-6 pt-4">
+                    <a href="#" class="text-gray-500 hover:text-[#00f0ff] transition-colors glitch-hover" aria-label="GitHub">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-[#00f0ff] transition-colors glitch-hover" aria-label="Twitter">
+                        <i data-lucide="twitter" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-[#00f0ff] transition-colors glitch-hover" aria-label="LinkedIn">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-[#00f0ff] transition-colors glitch-hover" aria-label="Email">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 右侧：头像 -->
+            <div class="flex justify-center opacity-0 animate-fade-in delay-200">
+                <div class="avatar-container">
+                    <div class="avatar-border"></div>
+                    <img 
+                        src="https://picsum.photos/seed/cyber-avatar/400/400.jpg" 
+                        alt="个人头像"
+                        class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-4 border-[#12121a]"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- 向下滚动提示 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-[#00f0ff]/50"></i>
+        </div>
+    </section>
+
+    <!-- ========== 关于区域 ========== -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="cyber-card p-8 md:p-12 rounded-lg">
+                <h2 class="font-cyber text-3xl md:text-4xl font-bold neon-text-cyan mb-8 flex items-center gap-4">
+                    <i data-lucide="user-circle" class="w-8 h-8"></i>
+                    关于我
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            我是一名来自<span class="text-[#ffd000]">夜之城</span>的开发者，
+                            对前沿技术有着近乎痴迷的追求。从神经网络到量子计算，
+                            我相信技术能够重塑人类的未来。
+                        </p>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            在过去的<span class="text-[#00f0ff]">5年</span>里，
+                            我参与了多个大型项目的开发，积累了丰富的实战经验。
+                            我的代码哲学是：<span class="text-[#ff006e] italic">简洁、高效、优雅</span>。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-6 bg-[#0a0a0f] rounded-lg border border-[#00f0ff]/10">
+                            <div class="font-cyber text-4xl font-black text-[#00f0ff] mb-2">50+</div>
+                            <div class="text-gray-500 text-sm uppercase tracking-wider">完成项目</div>
+                        </div>
+                        <div class="text-center p-6 bg-[#0a0a0f] rounded-lg border border-[#ff006e]/10">
+                            <div class="font-cyber text-4xl font-black text-[#ff006e] mb-2">5年</div>
+                            <div class="text-gray-500 text-sm uppercase tracking-wider">开发经验</div>
+                        </div>
+                        <div class="text-center p-6 bg-[#0a0a0f] rounded-lg border border-[#ffd000]/10">
+                            <div class="font-cyber text-4xl font-black text-[#ffd000] mb-2">20+</div>
+                            <div class="text-gray-500 text-sm uppercase tracking-wider">合作客户</div>
+                        </div>
+                        <div class="text-center p-6 bg-[#0a0a0f] rounded-lg border border-[#00f0ff]/10">
+                            <div class="font-cyber text-4xl font-black text-[#00f0ff] mb-2">∞</div>
+                            <div class="text-gray-500 text-sm uppercase tracking-wider">代码行数</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 技能区域 ========== -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cyber text-3xl md:text-4xl font-bold neon-text-pink inline-flex items-center gap-4">
+                    <i data-lucide="cpu" class="w-8 h-8"></i>
+                    技能模块
+                </h2>
+                <p class="mt-4 text-gray-500 max-w-2xl mx-auto">
+                    已安装的核心技能组件，持续升级中...
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 技能列表 -->
+                <div class="cyber-card p-8 rounded-lg space-y-6">
+                    <h3 class="font-cyber text-xl text-[#00f0ff] mb-6">// 核心能力</h3>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">JavaScript / TypeScript</span>
+                                <span class="text-[#00f0ff] font-cyber">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">React / Vue / Next.js</span>
+                                <span class="text-[#00f0ff] font-cyber">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Node.js / Python</span>
+                                <span class="text-[#00f0ff] font-cyber">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Three.js / WebGL</span>
+                                <span class="text-[#00f0ff] font-cyber">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">UI/UX 设计</span>
+                                <span class="text-[#00f0ff] font-cyber">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技术栈图标 -->
+                <div class="cyber-card p-8 rounded-lg">
+                    <h3 class="font-cyber text-xl text-[#ff006e] mb-6">// 技术栈</h3>
+                    
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#00f0ff]/20 hover:border-[#00f0ff] hover:bg-[#00f0ff]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">⚛️</span>
+                        </div>
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#00f0ff]/20 hover:border-[#00f0ff] hover:bg-[#00f0ff]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">🟢</span>
+                        </div>
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#00f0ff]/20 hover:border-[#00f0ff] hover:bg-[#00f0ff]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">🐍</span>
+                        </div>
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#00f0ff]/20 hover:border-[#00f0ff] hover:bg-[#00f0ff]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">🔷</span>
+                        </div>
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#ff006e]/20 hover:border-[#ff006e] hover:bg-[#ff006e]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">🗄️</span>
+                        </div>
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#ff006e]/20 hover:border-[#ff006e] hover:bg-[#ff006e]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">☁️</span>
+                        </div>
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#ff006e]/20 hover:border-[#ff006e] hover:bg-[#ff006e]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">🐳</span>
+                        </div>
+                        <div class="aspect-square bg-[#0a0a0f] rounded-lg flex items-center justify-center border border-[#ff006e]/20 hover:border-[#ff006e] hover:bg-[#ff006e]/10 transition-all cursor-pointer group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">🔒</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-[#0a0a0f] rounded-lg border border-[#ffd000]/20">
+                        <code class="text-sm text-[#ffd000] font-mono">
+                            > 正在学习: Rust, WebAssembly, AI/ML
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 项目展示 ========== -->
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cyber text-3xl md:text-4xl font-bold text-[#ffd000]" style="text-shadow: 0 0 20px rgba(255, 208, 0, 0.5);">
+                    <i data-lucide="folder-open" class="w-8 h-8 inline mr-4"></i>
+                    项目档案
+                </h2>
+                <p class="mt-4 text-gray-500 max-w-2xl mx-auto">
+                    精选项目展示，每一个都是心血之作
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 项目卡片 1 -->
+                <article class="cyber-card rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/seed/cyber-project1/600/400.jpg" 
+                            alt="NeuroLink 项目截图"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] to-transparent"></div>
+                        <span class="tag absolute top-4 left-4 bg-[#00f0ff] text-black font-bold">Web App</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-cyber text-xl font-bold text-white mb-2 group-hover:text-[#00f0ff] transition-colors">
+                            NeuroLink
+                        </h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                            基于神经网络的实时数据分析平台，支持多维度数据可视化与智能预测。
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="tag bg-[#00f0ff]/20 text-[#00f0ff]">React</span>
+                            <span class="tag bg-[#ff006e]/20 text-[#ff006e]">Python</span>
+                            <span class="tag bg-[#ffd000]/20 text-[#ffd000]">TensorFlow</span>
+                        </div>
+                        <div class="mt-4 flex gap-4">
+                            <a href="#" class="text-[#00f0ff] hover:underline text-sm flex items-center gap-1">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-white text-sm flex items-center gap-1">
+                                <i data-lucide="github" class="w-4 h-4"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 项目卡片 2 -->
+                <article class="cyber-card rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/seed/cyber-project2/600/400.jpg" 
+                            alt="CyberVault 项目截图"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] to-transparent"></div>
+                        <span class="tag absolute top-4 left-4 bg-[#ff006e] text-white font-bold">Security</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-cyber text-xl font-bold text-white mb-2 group-hover:text-[#ff006e] transition-colors">
+                            CyberVault
+                        </h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                            企业级加密存储解决方案，采用零知识证明架构保护数据安全。
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="tag bg-[#00f0ff]/20 text-[#00f0ff]">Node.js</span>
+                            <span class="tag bg-[#ff006e]/20 text-[#ff006e]">Rust</span>
+                            <span class="tag bg-[#ffd000]/20 text-[#ffd000]">WebCrypto</span>
+                        </div>
+                        <div class="mt-4 flex gap-4">
+                            <a href="#" class="text-[#00f0ff] hover:underline text-sm flex items-center gap-1">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-white text-sm flex items-center gap-1">
+                                <i data-lucide="github" class="w-4 h-4"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 项目卡片 3 -->
+                <article class="cyber-card rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/seed/cyber-project3/600/400.jpg" 
+                            alt="MetaVerse 项目截图"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] to-transparent"></div>
+                        <span class="tag absolute top-4 left-4 bg-[#ffd000] text-black font-bold">3D / VR</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-cyber text-xl font-bold text-white mb-2 group-hover:text-[#ffd000] transition-colors">
+                            MetaVerse Hub
+                        </h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                            沉浸式虚拟社交空间，支持多人实时交互与自定义虚拟形象系统。
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="tag bg-[#00f0ff]/20 text-[#00f0ff]">Three.js</span>
+                            <span class="tag bg-[#ff006e]/20 text-[#ff006e]">WebXR</span>
+                            <span class="tag bg-[#ffd000]/20 text-[#ffd000]">WebSocket</span>
+                        </div>
+                        <div class="mt-4 flex gap-4">
+                            <a href="#" class="text-[#00f0ff] hover:underline text-sm flex items-center gap-1">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-white text-sm flex items-center gap-1">
+                                <i data-lucide="github" class="w-4 h-4"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 联系区域 ========== -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="cyber-card p-8 md:p-12 rounded-lg text-center">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#00f0ff] to-[#ff006e] flex items-center justify-center">
+                    <i data-lucide="send" class="w-10 h-10 text-white"></i>
+                </div>
+
+                <h2 class="font-cyber text-3xl md:text-4xl font-bold text-white mb-4">
+                    建立连接
+                </h2>
+                <p class="text-gray-400 mb-8 max-w-md mx-auto">
+                    有项目想法？想要合作？或者只是想聊聊技术？
+                    随时给我发送信号。
+                </p>
+
+                <form id="contactForm" class="space-y-6 text-left">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-400 mb-2">名称</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name"
+                                required
+                                class="w-full px-4 py-3 bg-[#0a0a0f] border border-[#00f0ff]/30 rounded-lg focus:border-[#00f0ff] focus:outline-none focus:ring-1 focus:ring-[#00f0ff] text-white placeholder-gray-600 transition-all"
+                                placeholder="你的代号..."
+                            >
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-400 mb-2">邮箱</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email"
+                                required
+                                class="w-full px-4 py-3 bg-[#0a0a0f] border border-[#00f0ff]/30 rounded-lg focus:border-[#00f0ff] focus:outline-none focus:ring-1 focus:ring-[#00f0ff] text-white placeholder-gray-600 transition-all"
+                                placeholder="your@netmail.com"
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-400 mb-2">消息</label>
+                        <textarea 
+                            id="message" 
+                            name="message"
+                            rows="5"
+                            required
+                            class="w-full px-4 py-3 bg-[#0a0a0f] border border-[#00f0ff]/30 rounded-lg focus:border-[#00f0ff] focus:outline-none focus:ring-1 focus:ring-[#00f0ff] text-white placeholder-gray-600 transition-all resize-none"
+                            placeholder="输入你的消息..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="cyber-btn w-full">
+                        <span class="flex items-center justify-center gap-2">
+                            发送信号
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="py-8 border-t border-[#00f0ff]/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="font-cyber text-[#00f0ff]">
+                    © 2077 CYBER.DEV // ALL SYSTEMS NOMINAL
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 hover:text-[#00f0ff] transition-colors text-sm">隐私协议</a>
+                    <a href="#" class="text-gray-500 hover:text-[#00f0ff] transition-colors text-sm">使用条款</a>
+                    <a href="#" class="text-gray-500 hover:text-[#00f0ff] transition-colors text-sm">站点地图</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JavaScript ========== -->
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // 点击菜单链接后关闭菜单
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // 表单提交处理
+        const contactForm = document.getElementById('contactForm');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const formData = new FormData(contactForm);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const message = formData.get('message');
+
+                // 模拟提交成功
+                alert(`[信号已接收]\n\n来自: ${name}\n邮箱: ${email}\n\n"${message}"\n\n感谢联系！我会尽快回复。`);
+                
+                // 重置表单
+                contactForm.reset();
+            });
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 滚动时导航栏效果
+        let lastScrollY = window.scrollY;
+        const nav = document.querySelector('nav');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 4px 30px rgba(0, 240, 255, 0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // 入场动画触发（Intersection Observer）
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.cyber-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
